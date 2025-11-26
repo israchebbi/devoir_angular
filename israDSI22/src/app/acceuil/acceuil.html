@@ -1,0 +1,20 @@
+<mat-toolbar color="primary">
+  <span class="spacer"></span>
+  <button mat-icon-button (click)="deconnexion()" matTooltip="Déconnexion">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="container">
+  <h1>Isra chebbi _acceuil</h1>
+
+  <h2>Grid List</h2>
+  <mat-grid-list cols="4" rowHeight="100px">
+    <mat-grid-tile
+      *ngFor="let tile of tiles"
+      [colspan]="tile.cols"
+      [rowspan]="tile.rows">
+      {{ tile.text }}
+    </mat-grid-tile>
+  </mat-grid-list>
+</div>
