@@ -1,0 +1,201 @@
+.panier-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: calc(100vh - 64px);
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+
+  p {
+    font-size: 1.5rem;
+    color: #666;
+    margin: 0;
+    font-style: italic;
+  }
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-item {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  mat-card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+  }
+
+  mat-card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  mat-card-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 500;
+  }
+
+  img {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.02);
+  }
+
+  mat-card-actions {
+    padding: 16px 20px;
+    background: #f8f9fa;
+
+    button {
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      background: linear-gradient(45deg, #dc3545, #c82333);
+      color: white;
+      border: none;
+
+      &:hover {
+        background: linear-gradient(45deg, #c82333, #a02622);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+      }
+    }
+  }
+}
+
+.cart-total {
+  margin-top: 40px;
+  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  button {
+    border-radius: 25px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: linear-gradient(45deg, #FF9800, #FF5722);
+    color: white;
+    border: none;
+    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(45deg, #F57C00, #D84315);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 152, 0, 0.5);
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .panier-container {
+    padding: 20px 10px;
+
+    h2 {
+      font-size: 2rem;
+    }
+  }
+
+  .empty-cart {
+    padding: 40px 20px;
+
+    p {
+      font-size: 1.2rem;
+    }
+  }
+
+  .cart-item {
+    mat-card-header {
+      padding: 15px;
+    }
+
+    mat-card-title {
+      font-size: 1.2rem;
+    }
+
+    mat-card-subtitle {
+      font-size: 1rem;
+    }
+
+    img {
+      height: 150px;
+    }
+  }
+
+  .cart-total {
+    padding: 20px;
+
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .panier-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .cart-total h3 {
+    font-size: 1.4rem;
+  }
+}

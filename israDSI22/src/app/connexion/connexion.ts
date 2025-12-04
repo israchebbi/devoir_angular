@@ -9,12 +9,11 @@ import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-connexion',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule ,
-    ReactiveFormsModule,
+  imports: [CommonModule, ReactiveFormsModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule,],
+    MatButtonModule],
   templateUrl: './connexion.html',
   styleUrls: ['./connexion.scss'],
 })

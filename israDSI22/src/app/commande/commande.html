@@ -1,0 +1,107 @@
+<div class="container">
+  <h1>Finaliser la Commande</h1>
+
+  <div class="order-summary">
+    <h2>Récapitulatif de la Commande</h2>
+    <mat-card>
+      <mat-card-content>
+        <div *ngFor="let item of items" class="cart-item">
+          <span>{{ item.product.nom }} (x{{ item.quantity }})</span>
+          <span>{{ (item.product.prix * item.quantity) | currency:'EUR' }}</span>
+        </div>
+        <hr>
+        <div class="total">
+          <strong>Total: {{ total | currency:'EUR' }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()" class="payment-form">
+    <h2>Informations de Livraison</h2>
+    <mat-card>
+      <mat-card-content>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput formControlName="prenom" required>
+            <mat-error *ngIf="paymentForm.get('prenom')?.invalid && paymentForm.get('prenom')?.touched">
+              Prénom requis
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="nom" required>
+            <mat-error *ngIf="paymentForm.get('nom')?.invalid && paymentForm.get('nom')?.touched">
+              Nom requis
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required>
+          <mat-error *ngIf="paymentForm.get('email')?.invalid && paymentForm.get('email')?.touched">
+            Email invalide
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Adresse</mat-label>
+          <input matInput formControlName="adresse" required>
+          <mat-error *ngIf="paymentForm.get('adresse')?.invalid && paymentForm.get('adresse')?.touched">
+            Adresse requise
+          </mat-error>
+        </mat-form-field>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Ville</mat-label>
+            <input matInput formControlName="ville" required>
+            <mat-error *ngIf="paymentForm.get('ville')?.invalid && paymentForm.get('ville')?.touched">
+              Ville requise
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Code Postal</mat-label>
+            <input matInput formControlName="codePostal" required>
+            <mat-error *ngIf="paymentForm.get('codePostal')?.invalid && paymentForm.get('codePostal')?.touched">
+              Code postal requis
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <h2>Informations de Paiement</h2>
+    <mat-card>
+      <mat-card-content>
+        <mat-form-field appearance="outline">
+          <mat-label>Numéro de Carte</mat-label>
+          <input matInput formControlName="numeroCarte" placeholder="1234 5678 9012 3456" required>
+          <mat-error *ngIf="paymentForm.get('numeroCarte')?.invalid && paymentForm.get('numeroCarte')?.touched">
+            Numéro de carte invalide (16 chiffres)
+          </mat-error>
+        </mat-form-field>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Date d'Expiration</mat-label>
+            <input matInput formControlName="dateExpiration" placeholder="MM/YY" required>
+            <mat-error *ngIf="paymentForm.get('dateExpiration')?.invalid && paymentForm.get('dateExpiration')?.touched">
+              Format: MM/YY
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>CVV</mat-label>
+            <input matInput formControlName="cvv" required>
+            <mat-error *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched">
+              CVV invalide (3 chiffres)
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="form-actions">
+      <button mat-raised-button type="button" (click)="annuler()">Annuler</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="paymentForm.invalid">Payer</button>
+    </div>
+  </form>
+</div>
