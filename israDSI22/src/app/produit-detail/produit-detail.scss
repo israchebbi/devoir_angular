@@ -1,0 +1,228 @@
+.produit-detail-container {
+  padding: 40px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.produit-card {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+  }
+
+  mat-card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  mat-card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  mat-card-subtitle {
+    font-size: 1.4rem;
+    opacity: 0.9;
+    font-weight: 500;
+  }
+
+  .produit-image {
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .produit-image {
+    transform: scale(1.03);
+  }
+
+  mat-card-content {
+    padding: 30px 20px;
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #555;
+      margin-bottom: 30px;
+      text-align: justify;
+    }
+
+    .quantity-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+
+      h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: #333;
+        font-weight: 600;
+      }
+
+      button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(45deg, #2196F3, #21CBF3);
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+
+        &:hover:not(:disabled) {
+          background: linear-gradient(45deg, #1976D2, #00BCD4);
+          transform: scale(1.1);
+          box-shadow: 0 6px 20px rgba(33, 150, 243, 0.5);
+        }
+
+        &:disabled {
+          background: #ccc;
+          cursor: not-allowed;
+          box-shadow: none;
+        }
+      }
+
+      .quantity-display {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        min-width: 50px;
+        text-align: center;
+      }
+    }
+  }
+
+  mat-card-actions {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    background: #f8f9fa;
+
+    button {
+      flex: 1;
+      border-radius: 25px;
+      padding: 14px 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+
+      &.mat-mdc-button {
+        background: linear-gradient(45deg, #6c757d, #495057);
+        color: white;
+        border: none;
+
+        &:hover {
+          background: linear-gradient(45deg, #5a6268, #343a40);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+      }
+
+      &.mat-mdc-raised-button {
+        background: linear-gradient(45deg, #FF9800, #FF5722);
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+
+        &:hover {
+          background: linear-gradient(45deg, #F57C00, #D84315);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(255, 152, 0, 0.5);
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .produit-detail-container {
+    padding: 20px 10px;
+  }
+
+  .produit-card {
+    mat-card-header {
+      padding: 20px 15px;
+    }
+
+    mat-card-title {
+      font-size: 1.6rem;
+    }
+
+    mat-card-subtitle {
+      font-size: 1.2rem;
+    }
+
+    .produit-image {
+      height: 250px;
+    }
+
+    mat-card-content {
+      padding: 20px 15px;
+
+      .quantity-section {
+        flex-direction: column;
+        gap: 15px;
+
+        h3 {
+          margin-bottom: 10px;
+        }
+      }
+    }
+
+    mat-card-actions {
+      flex-direction: column;
+
+      button {
+        margin-bottom: 10px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .produit-card {
+    margin: 0 10px;
+
+    .produit-image {
+      height: 200px;
+    }
+
+    mat-card-title {
+      font-size: 1.4rem;
+    }
+
+    mat-card-subtitle {
+      font-size: 1.1rem;
+    }
+  }
+}

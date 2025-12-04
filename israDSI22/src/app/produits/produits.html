@@ -1,0 +1,18 @@
+<div class="produits-container">
+  <h2>Nos Produits</h2>
+  <div class="produits-grid">
+    <mat-card *ngFor="let produit of produits" class="produit-card">
+      <mat-card-header>
+        <mat-card-title>{{ produit.nom }}</mat-card-title>
+        <mat-card-subtitle>{{ produit.prix | currency:'EUR' }}</mat-card-subtitle>
+      </mat-card-header>
+      <img mat-card-image [src]="produit.image" [alt]="produit.nom">
+      <mat-card-actions>
+        <button mat-button (click)="voirProduitDetail(produit)">Voir Détails</button>
+        <button mat-raised-button color="primary" (click)="ajouterAuPanier(produit)">
+          <mat-icon>add_shopping_cart</mat-icon> Ajouter au Panier
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

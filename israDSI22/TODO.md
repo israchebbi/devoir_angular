@@ -1,0 +1,6 @@
+- [x] Add imports for Angular core, router, common, forms, and material modules.
+- [x] Add @Component decorator with selector 'app-produits', standalone: true, imports array, templateUrl and styleUrls.
+- [x] Define the Produits class with produits property initialized to the array, and methods voirProduitDetail and ajouterAuPanier.
+- [x] Inject Router and Cart services in the constructor.
+- [ ] Run ng build or ng serve to check for compilation errors.
+- [ ] Test the produits component functionality.
